@@ -13,10 +13,10 @@ export const SOURCE = {
 };
 
 export const HERO = {
-  wide: 'img/rice-grain.webp',
-  tall: 'img/rice-grain-portrait.webp',
-  alt: 'Uncooked white rice grains heaped in a woven bamboo tray',
-  note: 'Illustrative photograph of rice. Not Pankao’s farm or factory.',
+  wide: 'img/hero-paddy-wide.webp', wideSm: 'img/hero-paddy-wide-sm.webp',
+  tall: 'img/hero-paddy-tall.webp', tallSm: 'img/hero-paddy-tall-sm.webp',
+  alt: 'An earth bund curving through young green rice towards sugar palms in morning mist, Thailand’s Central Plains',
+  note: 'Generated illustration of Thai rice fields (Codex, 8 Dec 2026). Not Pankao’s farm.',
 };
 
 export const PRODUCTS = [

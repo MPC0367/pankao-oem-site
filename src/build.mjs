@@ -69,7 +69,7 @@ const dishCards = DISHES.map(d => `
     </li>`).join('');
 
 const index = `${head('Saha Pankao · Rice noodles made to your label', 'Saha Pankao makes rice vermicelli, rice sticks, rice flakes and brown rice noodles in Nonthaburi, Thailand, for its Mr. Noodles brand and by order for other brands.', '',
-  `<link rel="preload" as="image" href="img/${HERO.tall.slice(4)}" media="(max-width: 760px)">
+  `<link rel="preload" as="image" href="${HERO.tallSm}" media="(max-width: 760px)">
 <script>try{if(!sessionStorage.getItem('pk-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro');sessionStorage.setItem('pk-intro','1')}}catch(e){}</script>
 `)}
 <body id="top">
@@ -78,8 +78,8 @@ ${bar('', 'top')}
 <main id="main">
 <section class="hero" aria-labelledby="hero-title">
   <picture class="hero-img">
-    <source media="(max-width: 760px)" srcset="${HERO.tall}">
-    <img src="${HERO.wide}" alt="${esc(HERO.alt)}" fetchpriority="high" decoding="async">
+    <source media="(max-width: 760px)" srcset="${HERO.tallSm} 700w, ${HERO.tall} 1100w" sizes="100vw">
+    <img src="${HERO.wide}" srcset="${HERO.wideSm} 1200w, ${HERO.wide} 2400w" sizes="100vw" alt="${esc(HERO.alt)}" fetchpriority="high" decoding="async">
   </picture>
   <div class="hero-copy">
     <p class="eyebrow">Rice noodle manufacturer · Nonthaburi, Thailand</p>
