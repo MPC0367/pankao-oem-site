@@ -81,6 +81,13 @@ for (const [bname, engine] of [['chromium', chromium], ['webkit', webkit]]) {
     check(`${tag} next button reaches the last noodle`, lastVisible, `${steps} steps`);
     check(`${tag} previous enabled at the end`, (await page.getAttribute('#products-rail [data-prev]', 'aria-disabled')) === 'false');
 
+    // Tab after Next lands on the noodle now shown, not the first one (fresh load: the rail starts at the first noodle)
+    await page.goto(BASE + '/?fresh=1#products'); await sleep(300);
+    await page.focus('#products-rail [data-next]'); await page.keyboard.press('Enter'); await sleep(700);
+    await page.keyboard.press('Tab');
+    const shown = await page.evaluate(() => document.activeElement.closest('[data-id]')?.dataset.id);
+    check(`${tag} Tab after Next reaches the noodle shown`, shown === 'rice-stick', shown);
+
     // open a non-first product by its name, follow its dish, come back
     await page.goto(BASE + '/#products'); await sleep(300);
     await page.click('[data-id="rice-flake"] .card-name');

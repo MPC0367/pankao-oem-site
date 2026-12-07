@@ -93,8 +93,7 @@ ${bar('', 'top')}
 <section class="section products" id="products" aria-labelledby="products-title">
   <div class="wrap section-head">
     <p class="eyebrow">Products</p>
-    <h2 id="products-title">Four rice noodles. Tell them apart by shape.</h2>
-    <p class="lead">Each is shown dry. Open one to see what it is, what Pankao says about it, and a dish it suits.</p>
+    <h2 id="products-title">Choose a noodle by shape.</h2>
   </div>
   ${rail('products', 'Pankao noodles', 'noodle', productCards)}
   <div class="wrap brand-band" id="mr-noodles">
@@ -179,21 +178,21 @@ ${bar('../', 'products')}
   <div class="wrap">
     <p class="crumb"><a href="../index.html#products" data-back>← All noodles</a></p>
     <div class="detail-grid">
-      <div class="detail-media">
-        <figure>${img(p.file, p.alt, '', false).replace(/IMG/g, '../img/')}<figcaption>Dry · illustrative study</figcaption></figure>
-        <figure>${img(dishes[0].file, dishes[0].alt).replace(/IMG/g, '../img/')}<figcaption>Cooked · serving suggestion</figcaption></figure>
-      </div>
-      <div class="detail-copy">
+      <div class="detail-head">
         <p class="eyebrow">Rice noodle · made by order (OEM)</p>
         <h1>${esc(p.name)}</h1>
+      </div>
+      <div class="detail-media">
+        <figure>${img(p.file, p.alt, '', false).replace(/IMG/g, '../img/').replace('sizes="(max-width: 760px) 80vw, 460px"', 'sizes="(max-width: 860px) 92vw, 600px"')}<figcaption>Dry, as made · illustrative study. Cooked: see the serving suggestion below.</figcaption></figure>
+      </div>
+      <div class="detail-copy">
         <p class="lead">${esc(p.lead)}</p>
         <dl class="facts">${p.facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
         ${p.mrNoodles ? `<p class="brand-note">Also sold under Pankao’s own <a href="../index.html#mr-noodles">Mr.&nbsp;Noodles</a> brand.</p>` : ''}
         <p class="small muted">Source: <a href="${p.source}">Pankao’s ${esc(p.name)} page</a>. Exact width, pack sizes and cooking directions are not published: ask Pankao.</p>
         <div class="ask">
           <a class="btn" href="../index.html?noodle=${p.id}#contact" data-discuss>Discuss this noodle</a>
-          <a class="text-link" href="${esc(mail(p.name))}">Email about ${esc(p.name)}</a>
-          <span class="small">or call <a href="tel:${CONTACT.phones[0].tel}">${CONTACT.phones[0].show}</a></span>
+          <p class="ask-alt">or <a href="${esc(mail(p.name))}">email</a> · <a href="tel:${CONTACT.phones[0].tel}">call ${CONTACT.phones[0].show}</a></p>
         </div>
       </div>
     </div>

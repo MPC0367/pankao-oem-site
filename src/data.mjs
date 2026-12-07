@@ -24,7 +24,7 @@ export const PRODUCTS = [
     id: 'rice-vermicelli', name: 'Rice vermicelli', short: 'Very fine white strands',
     img: 'rice-vermicelli', file: 'vermicelli',
     alt: 'A loose bundle of fine, dry white rice vermicelli',
-    lead: 'Very fine white noodles made of rice flour, about the size of Italian angel-hair pasta. Pankao describes them as fine-textured and good eaten with broth.',
+    lead: 'Pankao’s finest noodle: thin white strands of rice flour.',
     facts: [
       ['Shape', 'Very fine strands, about angel-hair size'],
       ['Made from', 'Rice flour'],
@@ -36,7 +36,7 @@ export const PRODUCTS = [
     id: 'rice-stick', name: 'Rice stick (Pad Thai)', short: 'Medium width, chewier',
     file: 'rice-stick',
     alt: 'Dry rice stick noodles of medium width in a loose stack',
-    lead: 'Medium-sized rice-flour noodles, chewier than the finer vermicelli. Pankao sells them as Rice Stick / Pad Tai and says they are good with broth or without.',
+    lead: 'A medium rice-flour noodle, sold by Pankao as Rice Stick / Pad Tai.',
     facts: [
       ['Shape', 'Medium-sized noodle, chewier than vermicelli'],
       ['Made from', 'Rice flour'],
@@ -48,11 +48,11 @@ export const PRODUCTS = [
     id: 'rice-flake', name: 'Rice flake', short: 'Squares that roll when cooked',
     file: 'rice-flake',
     alt: 'Dry square and triangular rice flakes scattered on a surface',
-    lead: 'Square or triangular pieces that roll up when they go into boiling water. Pankao lists them for pad kee mao, pad Thai and other Thai fried noodles, and above all for guay jup, a five-spice pork soup with boiled eggs.',
+    lead: 'Rice noodle cut into small squares and triangles.',
     facts: [
-      ['Shape', 'Squares or triangles that roll up in boiling water'],
+      ['In the pot', 'Each piece rolls up in boiling water'],
       ['Made from', 'Rice'],
-      ['Best known for', 'Guay jup soup; pad kee mao and other fried noodles'],
+      ['Best known for', 'Guay jup, a five-spice pork soup with egg; also pad kee mao, pad Thai'],
     ],
     mrNoodles: false, source: SOURCE.flake, dishes: ['kuai-chap', 'drunken-flakes'],
   },
@@ -60,7 +60,7 @@ export const PRODUCTS = [
     id: 'rice-brown', name: 'Brown rice noodle', short: 'Made from brown rice',
     file: 'brown-rice',
     alt: 'Dry brown rice noodles with a tawny colour',
-    lead: 'A rice noodle made from brown rice instead of white. Pankao lists it as Rice Brown and calls it good for healthy dishes. Ask Pankao for its width and cooking directions.',
+    lead: 'A rice noodle made from brown rice instead of white, listed by Pankao as Rice Brown.',
     facts: [
       ['Shape', 'Not stated by Pankao; ask for a sample'],
       ['Made from', 'Brown rice'],
