@@ -27,14 +27,16 @@
     const prev = $('[data-prev]', rail), next = $('[data-next]', rail);
     const step = () => (items()[0]?.getBoundingClientRect().width || 300) + 24;
     const update = () => { const max = track.scrollWidth - track.clientWidth - 2; prev.setAttribute('aria-disabled', String(track.scrollLeft <= 2)); next.setAttribute('aria-disabled', String(track.scrollLeft >= max)); };
+    // one tab stop per rail: the item in view, so Tab after Next lands on what is shown
+    const stop = () => { const left = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft || 0); const list = items(); const cur = list.reduce((best, li) => Math.abs(li.getBoundingClientRect().left - left) < Math.abs(best.getBoundingClientRect().left - left) ? li : best, list[0]); list.forEach(li => $('a', li).tabIndex = li === cur ? 0 : -1); };
     const go = d => track.scrollBy({ left: d * step(), behavior: still ? 'auto' : 'smooth' });
     prev.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1));
-    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true }); addEventListener('resize', update); update();
+    track.addEventListener('scroll', () => requestAnimationFrame(() => { update(); if (!track.contains(document.activeElement)) stop(); }), { passive: true }); track.addEventListener('scrollend', () => { if (!track.contains(document.activeElement)) stop(); }); stop(); addEventListener('resize', update); update();
     track.addEventListener('keydown', e => {
       if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
       const list = items(), i = list.findIndex(li => li.contains(document.activeElement));
       const t = list[Math.max(0, Math.min(list.length - 1, (i < 0 ? 0 : i) + (e.key === 'ArrowRight' ? 1 : -1)))];
-      if (t) { e.preventDefault(); const a = $('a', t); a.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest', inline: 'start', behavior: still ? 'auto' : 'smooth' }); }
+      if (t) { e.preventDefault(); const a = $('a', t); items().forEach(li => $('a', li).tabIndex = li === t ? 0 : -1); a.focus({ preventScroll: true }); t.scrollIntoView({ block: 'nearest', inline: 'start', behavior: still ? 'auto' : 'smooth' }); }
     });
   });
 
@@ -46,7 +48,7 @@
     if (!id || !(location.hash === '#products' || back)) return;
     const li = document.querySelector(`#products-track [data-id="${id}"]`); if (!li) return;
     const track = li.parentElement; track.scrollLeft = li.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft || 0);
-    $('a', li).focus({ preventScroll: true });
+    $$('a', track).forEach(a => a.tabIndex = -1); $('a', li).tabIndex = 0; $('a', li).focus({ preventScroll: true });
   };
   addEventListener('pageshow', restore);
 
