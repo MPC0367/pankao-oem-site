@@ -41,8 +41,8 @@
   // remember the noodle; reopen the collection on it when coming back
   $$('[data-product-link]').forEach(a => a.addEventListener('click', () => ss.set('pk-last', a.dataset.productLink)));
   if (document.body.dataset.product) ss.set('pk-last', document.body.dataset.product);
-  const restore = () => {
-    const id = ss.get('pk-last'), back = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
+  const restore = (e) => {
+    const id = ss.get('pk-last'), back = e?.persisted || performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
     if (!id || !(location.hash === '#products' || back)) return;
     const li = document.querySelector(`#products-track [data-id="${id}"]`); if (!li) return;
     const track = li.parentElement; track.scrollLeft = li.offsetLeft - track.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft || 0);
